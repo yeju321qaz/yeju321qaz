@@ -35,6 +35,12 @@
   Team lead of 4 · **Evaluation design, intent routing & clarification (LangGraph), backend API**
   - 1,170 candidates judged by hand · 2 retriever defects found from the BM25 baseline
 
+- 🎤 **[TOKI · AI Interview Coach](https://github.com/yeju321qaz/interview-coach-data-analysis)** `2026 Fall`<br/>
+  Mock-interview coach that tells you in real time when your answer drifts away from the question.<br/>
+  Human-AI Interaction course · team of 4 · **Data analysis, general LLM vs. TOKI experiment, prompt iterations, labeling tool**
+  - Correct alert decisions **74 → 104** of 150 answers vs. the same model with a generic prompt (McNemar p < 0.001)
+  - False alerts on on-topic answers **36% → 8%**, at the cost of later alerts (median 7s → 22s)
+
 - 🖼️ **[Visual Token Compression](https://github.com/yeju321qaz/artificial-intelligence-course-project)** `2026 Spring`<br/>
   Training-free visual token selection for LLaVA-Phi-3-Mini.<br/>
   Individual · AI course
@@ -52,6 +58,7 @@
 - Collected 46,998 used-sneaker listings from two marketplaces, following robots.txt with request delays, and cleaned them in 5 steps — model mapping, filtering out kids', collaboration, and bundle listings, price range, and a minimum sample size per model — down to 6,173 records for 65 models. · [Crawler & calibration](https://github.com/hamyeon/be-ai/tree/main/crawler)
 - Built the crawler for official deposit-insurance guidance pages, including a 289-row dynamic table, and the index side of the admin console: index versions, automatic cache invalidation, and content-hash change detection so updated pages are re-indexed without stale answers.
 - Wrote the Tor project's shared data loader and checked all 29,000 traces against the reference notebook (0 mismatches), then ran quality checks that found traces cut off near 10,000 cells and a final visit that was slower than the rest. · [Data notes](https://github.com/kiak-team/ML/blob/main/docs/DATA.md)
+- Analyzed 76,105 interview Q&A pairs from AI Hub before designing TOKI's alerts. Only 9% of answers covered all four STAR parts and the result usually came after the 60% point, so TOKI never flags a missing result mid-answer. · [Analysis report](https://github.com/yeju321qaz/interview-coach-data-analysis/blob/main/데이터분석_보고서.md)
 
 **Finding and fixing evaluation errors**
 - Intent classification scored 100%, which made me suspicious. The test questions had been generated from the same pages used for training. A leave-page-out evaluation, which removes every question from the same page, showed the real accuracy was **81.5%**. · [Classifier comparison](https://github.com/likelion-8/kdic-rag-chatbot/blob/main/docs/intent_classifier_comparison.md)
@@ -63,6 +70,7 @@
 - Even after three rounds of prompt fixes, the model still invented source URLs. I stopped asking the model for URLs and had code attach them from the index, which raised source accuracy from **0.317 to 0.785**.
 - I found that an AI price estimate sent by the seller's app was used directly to set bidding caps. I moved the price calculation to the server so sellers cannot manipulate it.
 - Purchase goals parsed from natural language are checked again on the server. Models outside the catalog and out-of-range amounts are cleared, and the user is told why.
+- For TOKI, a detailed rubric prompt alone barely beat a generic prompt (74 → 80 of 150, p=0.29). Server rules — alert only after two off-topic sentences in a row, hold when the model is unsure — raised it to 104, so the LLM now only labels each sentence and the server decides when to alert. · [Experiment code](https://github.com/yeju321qaz/interview-coach-data-analysis/tree/main/06_llm_prompting)
 
 **Trading off quality, cost, and latency**
 - A reranker raised MRR from 0.857 to 0.946, but Recall@5 — the metric the service depends on — did not change and responses slowed down, so it is off by default. · [Reranker experiment](https://github.com/likelion-8/kdic-rag-chatbot/blob/main/docs/reranker_gpu_eval_2026-08-24.md)
@@ -100,6 +108,7 @@
 ![pandas](https://img.shields.io/badge/pandas-150458?style=flat-square&logo=pandas&logoColor=white)
 ![NumPy](https://img.shields.io/badge/NumPy-013243?style=flat-square&logo=numpy&logoColor=white)
 ![BeautifulSoup](https://img.shields.io/badge/BeautifulSoup-555555?style=flat-square)
+![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=flat-square&logo=streamlit&logoColor=white)
 
 **Backend · Infra**
 
