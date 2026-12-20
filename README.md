@@ -41,6 +41,12 @@
   - Correct alert decisions **74 → 104** of 150 answers vs. the same model with a generic prompt (McNemar p < 0.001)
   - False alerts on on-topic answers **36% → 8%**, at the cost of later alerts (median 7s → 22s)
 
+- 🃏 **[RUMOR](https://github.com/Offbeat444/B01-Offbeat)** `2026.12` · 1-day hackathon · [Play](https://b01-offbeat.vercel.app)<br/>
+  Card strategy game where the rumors you spread come true — the game engine computes every number, and the LLM gives the villagers their voices.<br/>
+  Campus War: AI Game Build · team of 4 · **AI server, prompts, response validation & fallback**
+  - Pre-tested models on 16 game situations: `gpt-5.4-mini` passed **31/32** checks with p90 latency **1.8s** under a 3s budget
+  - Game ships with 584 tests and 72,000 simulated games for balance (team)
+
 - 🖼️ **[Visual Token Compression](https://github.com/yeju321qaz/artificial-intelligence-course-project)** `2026 Spring`<br/>
   Training-free visual token selection for LLaVA-Phi-3-Mini.<br/>
   Individual · AI course
@@ -68,6 +74,7 @@
 
 **Improving response structure and server-side checks**
 - Even after three rounds of prompt fixes, the model still invented source URLs. I stopped asking the model for URLs and had code attach them from the index, which raised source accuracy from **0.317 to 0.785**.
+- In RUMOR, the model only writes text and never touches game numbers. Any response with a digit, %, or gold amount is dropped whole and replaced with a fallback line, so the story can't contradict the screen and the game never waits on the model.
 - I found that an AI price estimate sent by the seller's app was used directly to set bidding caps. I moved the price calculation to the server so sellers cannot manipulate it.
 - Purchase goals parsed from natural language are checked again on the server. Models outside the catalog and out-of-range amounts are cleared, and the user is told why.
 - For TOKI, a detailed rubric prompt alone barely beat a generic prompt (74 → 80 of 150, p=0.29). Server rules — alert only after two off-topic sentences in a row, hold when the model is unsure — raised it to 104, so the LLM now only labels each sentence and the server decides when to alert. · [Experiment code](https://github.com/yeju321qaz/toki-interview-coach/tree/main/06_llm_prompting)
